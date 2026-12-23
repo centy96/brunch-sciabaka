@@ -143,9 +143,9 @@ em {color:var(--blue);letter-spacing:-.036em}
 }
 #dolce .plates li:nth-child(3n+2),.caesar,.omelette {--x:50%}
 #dolce .plates li:nth-child(3n),.salmon,.ham,.croque {--x:100%}
-#dolce .plates li:nth-child(n+4),.eggs,.omelette,.ham,.croque {--y:100%}
-.potatoes,.caesar,.salmon,.eggs,.omelette,.ham {background-image:var(--brunch)}
-.drink-art {background-image:var(--savory)}
+#dolce .plates li:nth-child(n+4),.omelette,.ham,.croque {--y:100%}
+.potatoes,.caesar,.salmon,.omelette,.ham {background-image:var(--brunch)}
+.eggs,.drink-art {background-image:var(--savory)}
 .croque {background-image:var(--toast);background-size:200% 200%}
 .arancini {background-image:url("assets/arancini.webp");background-size:100% 100%}
 .croissant {background-image:var(--croissants);background-size:200% 200%}
