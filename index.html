@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdfaf2">
+  <title>Il brunch sul molo · Menù Sciabaka, Roccella Ionica</title>
+  <meta name="description" content="Il brunch di Sciabaka al Porto delle Grazie di Roccella Ionica. Sfoglia le proposte dolci e salate, la caffetteria e le bevande fresche.">
+  <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/acquerello.webp" as="image">
+  <link rel="preload" href="assets/dolce.webp" as="image">
+  <link rel="preload" href="assets/insalate.webp" as="image">
+  <link rel="preload" href="assets/salato.webp" as="image">
+  <link rel="preload" href="assets/toast.webp" as="image">
+  <link rel="preload" href="assets/arancini.webp" as="image">
+  <link rel="preload" href="assets/cornetti.webp" as="image">
+  <link rel="preload" href="assets/creme.webp" as="image">
+  <link rel="stylesheet" href="carta.css">
+  <script defer src="menu.js"></script>
+  <script defer src="pesci.js"></script>
+</head>
+<body id="inizio">
+  <a class="skip" href="#piatti">Vai ai piatti</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M1 12H23m-7-7 7 7-7 7"/></symbol>
+    <symbol id="insta" viewBox="0 0 24 24"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></symbol>
+  </svg>
+  <img id="shoal" src="assets/banco.webp" alt="" hidden>
+  <div class="paper">
+    <header class="bar wrap">
+      <a class="brand" href="https://sciabaka.com/home/" aria-label="Sciabaka, sito del ristorante">
+        <img src="assets/sciabaka.webp" alt="Sciabaka" width="862" height="361">
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a class="wide" href="https://sciabaka.com/home/">Il ristorante</a>
+        <a class="wide" href="#brunch" aria-current="location">Il brunch</a>
+        <a href="#da-bere">Da bere<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+      <a class="social wide" aria-label="Sciabaka su Instagram" href="https://www.instagram.com/sciabaka/" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#insta"/></svg>
+      </a>
+    </header>
+
+    <main>
+      <section id="brunch" aria-labelledby="titolo">
+        <div class="intro">
+          <canvas data-school="opening" aria-hidden="true"></canvas>
+          <h1 id="titolo">Il brunch <em>sul molo.</em></h1>
+          <p class="place"><span>Porto delle Grazie</span><span>Roccella Ionica</span></p>
+        </div>
+        <div id="piatti">
+          <div class="switch" aria-label="Scegli il menù" role="group">
+            <a id="tab-dolce" href="#dolce">Dolce</a>
+            <a id="tab-salato" href="#salato">Salato</a>
+          </div>
+          <section class="choice" id="dolce" aria-labelledby="tab-dolce">
+            <h2>Dolce</h2>
+            <ul class="plates">
+              <li>
+                <a class="variants" href="#gusti-sciroppi" data-kind="waffle">
+                  <span class="dish waffle" aria-hidden="true"></span>
+                  <span class="item-name">Waffles</span>
+                  <span class="price">da 4,00 €</span>
+                  <span class="hint">3 varianti</span>
+                </a>
+              </li>
+              <li>
+                <a class="variants" href="#gusti-sciroppi" data-kind="pancake">
+                  <span class="dish pancake" aria-hidden="true"></span>
+                  <span class="item-name">Pancakes</span>
+                  <span class="price">da 4,00 €</span>
+                  <span class="hint">3 varianti</span>
+                </a>
+              </li>
+              <li><span class="dish" aria-hidden="true"></span>French toast <span class="price">6,00 €</span></li>
+              <li>
+                <a class="variants" href="#gusti-dolci" data-kind="sweet">
+                  <span class="dish" aria-hidden="true"></span>
+                  <span class="item-name">Cornetti</span>
+                  <span class="price">da 1,80 €</span>
+                  <span class="hint">7 varianti</span>
+                </a>
+              </li>
+              <li><span class="dish" aria-hidden="true"></span>Muffin <span class="price">2,50 €</span></li>
+              <li><span class="dish" aria-hidden="true"></span>Donut <span class="price">2,00 €</span></li>
+            </ul>
+            <section class="fillings" id="gusti-sciroppi">
+              <h3>Varianti di waffles e pancakes</h3>
+              <ul>
+                <li>Sciroppo d’acero <span class="price">4,00 €</span></li>
+                <li>Sciroppo e frutta <span class="price">5,00 €</span></li>
+                <li>Nutella e frutta <span class="price">5,00 €</span></li>
+              </ul>
+            </section>
+            <section class="fillings" id="gusti-dolci">
+              <h3>Farciture dei cornetti dolci</h3>
+              <ul>
+                <li>Pistacchio <span class="price">1,80 €</span></li>
+                <li>Nutella <span class="price">1,80 €</span></li>
+                <li>Cioccolato <span class="price">1,80 €</span></li>
+                <li>Marmellata ai frutti di bosco <span class="price">1,80 €</span></li>
+                <li>Marmellata di albicocche <span class="price">1,80 €</span></li>
+                <li>Crema pasticciera <span class="price">2,00 €</span></li>
+                <li>Crema chantilly <span class="price">2,00 €</span></li>
+              </ul>
+            </section>
+          </section>
+          <section class="choice" id="salato" aria-labelledby="tab-salato">
+            <h2>Salato</h2>
+            <ul class="plates">
+              <li><span class="dish potatoes" aria-hidden="true"></span>Insalata di patate <span class="price">4,00 €</span></li>
+              <li><span class="dish caesar" aria-hidden="true"></span>Caesar salad <span class="price">5,00 €</span></li>
+              <li><span class="dish salmon" aria-hidden="true"></span>Sandwich <small>con salmone, Philadelphia, avocado e lattuga iceberg</small> <span class="price">8,00 €</span></li>
+              <li><span class="dish eggs" aria-hidden="true"></span>Uova strapazzate <span class="price">6,00 €</span></li>
+              <li><span class="dish omelette" aria-hidden="true"></span>Omelette <span class="price">6,00 €</span></li>
+              <li>
+                <a class="variants" href="#gusti-salati" data-kind="toast">
+                  <span class="dish ham" aria-hidden="true"></span>
+                  <span class="item-name">Toast</span>
+                  <span class="price">da 4,00 €</span>
+                  <span class="hint">4 varianti</span>
+                </a>
+              </li>
+              <li>
+                <a class="variants" href="#gusti-salati" data-kind="croissant">
+                  <span class="dish croissant" aria-hidden="true"></span>
+                  <span class="item-name">Cornetti <em>salati</em></span>
+                  <span class="price">da 4,00 €</span>
+                  <span class="hint">4 varianti</span>
+                </a>
+              </li>
+              <li><span class="dish arancini" aria-hidden="true"></span>Arancini alla Corte d’Assise <small>(3 pezzi)</small> <span class="price">5,00 €</span></li>
+              <li><span class="dish croque" aria-hidden="true"></span>Croque-madame <span class="price">7,00 €</span></li>
+            </ul>
+            <section class="fillings" id="gusti-salati">
+              <h3>Farciture dei toast e dei cornetti salati</h3>
+              <ul>
+                <li>Prosciutto cotto e sottiletta <span class="price">5,00 €</span></li>
+                <li>Pomodoro, mozzarella e basilico <span class="price">4,00 €</span></li>
+                <li>Bacon, uovo, avocado e pepe nero <span class="price">6,00 €</span></li>
+                <li>Tonno, stracciatella e pomodoro secco <span class="price">6,00 €</span></li>
+              </ul>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section id="da-bere" aria-labelledby="titolo-bere">
+        <canvas data-school="drinks" aria-hidden="true"></canvas>
+        <h2 id="titolo-bere">Da <em>bere.</em></h2>
+        <div class="drinks">
+          <div class="drink-art dish" aria-hidden="true"></div>
+          <div class="list">
+            <h3>Caffetteria</h3>
+            <ul>
+              <li>Caffè espresso <span class="price">1,50 €</span></li>
+              <li>Caffè macchiato <span class="price">1,50 €</span></li>
+              <li>Caffè americano <span class="price">2,00 €</span></li>
+              <li>Caffè decaffeinato <span class="price">1,50 €</span></li>
+              <li>Cappuccino <span class="price">2,00 €</span></li>
+              <li>Latte macchiato <span class="price">2,50 €</span></li>
+              <li>Tè e tisane <span class="price">3,00 €</span></li>
+            </ul>
+          </div>
+          <div class="list">
+            <h3>Bevande fresche</h3>
+            <ul>
+              <li>Spremuta d’arancia <span class="price">4,00 €</span></li>
+              <li>Succo di frutta <span class="price">3,00 €</span></li>
+              <li>Latte di mandorla <span class="price">3,00 €</span></li>
+              <li>Caffè freddo <span class="price">2,00 €</span></li>
+              <li>Caffè leccese <span class="price">2,50 €</span></li>
+              <li>Acqua 0,5 l <span class="price">1,00 €</span></li>
+              <li>Acqua 1 l <span class="price">2,00 €</span></li>
+            </ul>
+          </div>
+        </div>
+        <a class="text-link" href="https://sciabaka.com/menu/colazione?locale=it">La carta completa della colazione<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="https://sciabaka.com/home/" aria-label="Sciabaka, sito del ristorante">
+        <img src="assets/sciabaka.webp" alt="Sciabaka" width="862" height="361" loading="lazy">
+      </a>
+      <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sciabaka%2C+Porto+delle+Grazie%2C+Roccella+Ionica%2C+Italia" target="_blank" rel="noopener">Porto delle Grazie · Roccella Ionica<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="back" href="#inizio">Torna su<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </footer>
+  </div>
+  <dialog id="varianti" aria-labelledby="titolo-varianti">
+    <div class="variant-sheet">
+      <button type="button" class="dismiss" aria-label="Chiudi" autofocus>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <p class="kicker">Le farciture</p>
+      <h2 id="titolo-varianti"></h2>
+      <div class="variant-list"></div>
+    </div>
+  </dialog>
+</body>
+</html>
