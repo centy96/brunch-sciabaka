@@ -1,6 +1,7 @@
 /* Acquerelli originali di Sciabaka, con il movimento usato nella home. */
 (() => {
   const sheet = document.getElementById('shoal');
+  const port = document.querySelector('.place span');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.min(1,Math.max(0,x));
   const shapes=[
@@ -21,6 +22,14 @@
     ctx.beginPath();
     for(let i=0;i<outline.length;i+=2)ctx.lineTo(outline[i],outline[i+1]);
     ctx.closePath();ctx.clip();ctx.drawImage(sheet,0,0);
+    // Rendi trasparente la carta avorio una sola volta, prima di animare il pesce.
+    const pixels=ctx.getImageData(0,0,c.width,c.height);
+    const rgba=pixels.data;
+    for(let i=0;i<rgba.length;i+=4) {
+      const ink=clamp((246-(rgba[i]+rgba[i+1])/2)/80);
+      rgba[i+3]*=ink;
+    }
+    ctx.putImageData(pixels,0,0);
     const bends=document.createElement('canvas');
     bends.width=c.width;bends.height=c.height;
     return {image:c,length,bends};
@@ -183,16 +192,18 @@
         const x = w*(originX + radiusX*Math.cos(a));
         const y = h*(originY + radiusY*Math.sin(a));
         const heading = Math.atan2(-w*radiusX*Math.sin(a)*speed,-h*radiusY*Math.cos(a)*speed);
-        // Nei cambi di direzione la coda resta nella fascia libera fra augurio e titolo.
+        // Sui telefoni il banco incornicia il nome del porto.
         const center = phone && canvas.dataset.school === 'opening' ? size*length*.46 : 0;
         drawFish(ctx,id,x+center*Math.sin(heading),y-center*Math.cos(heading),heading,size*length,time);
       }
       if (canvas.dataset.school === 'opening') {
         if (phone) {
-          const y = Math.min(93,Math.max(58,w*.161))/h;
-          const side = w>560 ? .277 : .217;
-          swim(0,side,y,.06,3/h,.23,.5,.78);
-          swim(1,1-side,y,.058,3/h,-.22,1.8,.66);
+          const margin = port.offsetLeft;
+          if (margin < 30) return;
+          const side = margin / (2*w);
+          const travel = Math.min(.034, (margin - size) / (2*w));
+          swim(0,side,.5,travel,.09,.28,.5,.76);
+          swim(1,1-side,.5,travel,.09,-.26,1.8,.69);
         } else {
           const compact = w < 970;
           swim(0,compact ? .067 : .092,.77,compact ? .033 : .053,.105,.15,.68,1);

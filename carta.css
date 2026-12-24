@@ -7,6 +7,7 @@
   --ink:#102b4d;
   --blue:#326694;
   --thread:rgb(38 77 120 / 30%);
+  --safe-side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -55,7 +56,7 @@ img {display:block;width:100%;height:auto}
   opacity:.88
 }
 #brunch::after,#piatti::after {left:auto;right:0;transform:scaleX(-1);background-position:left 19%;opacity:.78}
-canvas[data-school] {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;filter:brightness(1.055)}
+canvas[data-school] {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .paper {--bar:clamp(90px,7.5vw,120px)}
 
 /* Intestazione */
@@ -63,7 +64,10 @@ canvas[data-school] {position:absolute;inset:0;width:100%;height:100%;pointer-ev
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   height:var(--bar);font-size:clamp(14px,1.05vw,17px);font-weight:500;letter-spacing:.01em
 }
-.bar {border-bottom:1px solid var(--thread)}
+.bar {
+  border-bottom:1px solid var(--thread);
+  height:calc(var(--bar) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)
+}
 .brand {width:clamp(111px,8.85vw,164px)}
 .brand img,.firma {filter:brightness(0) saturate(100%) invert(14%) sepia(75%) saturate(799%) hue-rotate(178deg) brightness(89%) contrast(100%)}
 nav,nav a,.social,footer a,.text-link {display:flex;align-items:center;justify-content:center}
@@ -77,6 +81,7 @@ nav a::after,.text-link::after {
 nav a[aria-current]::after,.text-link::after,nav a:hover::after {transform:scaleX(1)}
 nav a:hover,footer a:hover,.text-link:hover,.social:hover {color:var(--blue)}
 nav .icon,footer .icon,.text-link .icon {width:18px;height:18px}
+nav .icon {display:none}
 .social,.back {justify-self:end}
 .social {width:44px;height:44px}
 .text-link .icon {transition:transform .4s var(--ease)}
@@ -103,7 +108,29 @@ main {text-align:center}
   background:repeating-conic-gradient(from 0deg,#ad7427 0deg,#d7a348 22.5deg,#ffe19c 22.5deg,#daa449 45deg);
   clip-path:polygon(50% 0,58% 31%,85% 15%,69% 42%,100% 50%,69% 58%,85% 85%,58% 69%,50% 100%,42% 69%,15% 85%,31% 58%,0 50%,31% 42%,15% 15%,42% 31%)
 }
-#neve {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* Fiocchi vettoriali. L'altezza resta stabile quando la barra di Safari si chiude. */
+#neve {
+  --caduta:100vh;--fascia:32vw;
+  position:fixed;top:0;left:0;width:100%;height:var(--caduta);overflow:hidden;
+  z-index:-1;pointer-events:none
+}
+@supports (height:100lvh) {#neve {--caduta:100lvh}}
+#neve span {
+  --offset:calc(var(--x) * (var(--fascia) - var(--size)));
+  position:absolute;top:-24px;left:var(--offset);width:var(--size);height:var(--size);
+  background:radial-gradient(circle,#77a6c9 12%,#a7c7df88 50%,transparent 72%);
+  animation:nevicata var(--time) linear var(--delay) infinite
+}
+#neve span:nth-child(even) {left:auto;right:var(--offset)}
+#neve .cristallo {background:url("assets/fiocco.svg") center/contain no-repeat}
+.reading #neve span {animation-play-state:paused}
+@keyframes nevicata {
+  0% {transform:translate3d(0,0,0) rotate(0)}
+  25% {transform:translate3d(var(--drift),calc(var(--caduta) * .25 + 6px),0) rotate(50deg)}
+  50% {transform:translate3d(0,calc(var(--caduta) * .5 + 12px),0) rotate(100deg)}
+  75% {transform:translate3d(calc(-1 * var(--drift)),calc(var(--caduta) * .75 + 18px),0) rotate(150deg)}
+  100% {transform:translate3d(0,calc(var(--caduta) + 24px),0) rotate(200deg)}
+}
 h1,h2,h3,.plates {font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.043em}
 h1 {font-size:clamp(72px,7.7vw,152px)}
 h2 {font-size:clamp(62px,6.25vw,114px)}
@@ -147,8 +174,7 @@ em {color:var(--blue);letter-spacing:-.036em}
 .plates li {
   width:33.3333%;position:relative;display:flex;flex-direction:column;align-items:center;
   font-size:clamp(28px,2.56vw,47px);font-weight:500;letter-spacing:-.025em;
-  line-height:1.06;text-wrap:balance;padding-inline:1.2%;
-  mix-blend-mode:multiply
+  line-height:1.06;text-wrap:balance;padding-inline:1.2%
 }
 .plates li::before {
   content:"";position:absolute;width:1px;left:0;inset-block:9% 4%;
@@ -161,6 +187,8 @@ em {color:var(--blue);letter-spacing:-.036em}
   background:var(--sweet) var(--x,0%) var(--y,0%)/300% 200% no-repeat;
   transition:transform .7s var(--ease)
 }
+/* L'alfa appartiene solo all'illustrazione, mai ai nomi o ai prezzi. */
+.dish,.variant-list li::before,.variant-list::before {filter:url("#acquerello")}
 #dolce .plates li:nth-child(3n+2),.caesar,.omelette {--x:50%}
 #dolce .plates li:nth-child(3n),.salmon,.ham,.croque {--x:100%}
 #dolce .plates li:nth-child(n+4),.omelette,.ham,.croque {--y:100%}
@@ -238,7 +266,7 @@ em {color:var(--blue);letter-spacing:-.036em}
 }
 .variant-list {
   overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--thread);
-  mix-blend-mode:multiply;outline-offset:1px
+  outline-offset:1px
 }
 .variant-list li {
   display:flex;align-items:center;gap:clamp(9px,3vw,16px);
@@ -304,7 +332,7 @@ em {color:var(--blue);letter-spacing:-.036em}
   width:min(80%,1250px);margin:0 auto clamp(36px,3.4vw,68px);
   display:grid;grid-template-columns:1fr 1.24fr 1fr;gap:5%;align-items:center
 }
-.drink-art {width:100%;--x:100%;--y:100%;grid-column:2;grid-row:1;mix-blend-mode:multiply;margin:0}
+.drink-art {width:100%;--x:100%;--y:100%;grid-column:2;grid-row:1;margin:0}
 .list {align-self:start}
 .list h3 {font-size:clamp(30px,2.56vw,47px);font-weight:500;letter-spacing:-.025em}
 .list h3::after {content:"";display:block;width:46px;height:1px;margin:20px auto;background:#346894aa}
@@ -321,36 +349,53 @@ footer .brand {width:104px}
 .map {padding-right:5px}
 
 @media (max-width:970px) {
+  #neve {--fascia:min(6.5vw,36px)}
+  .wrap,.choice:not(#da-bere),.drinks {max-width:calc(100% - 2 * var(--safe-side) - 24px)}
   .choice {width:92%}
   .drinks {width:92%;gap:2%;grid-template-columns:1fr 1fr 1fr}
   .plates li {font-size:clamp(24px,3vw,29px)}
 }
 @media (max-width:760px) {
-  .paper {--bar:76px}
-  .bar {display:flex;justify-content:space-between;gap:clamp(10px,4vw,25px)}
+  .paper {--bar:clamp(62px,16vw,76px)}
+  .bar {display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
   .bar .wide {display:none}
   .bar nav {margin-left:auto}
+  nav a {gap:5px;padding-right:4px}
+  nav .icon {display:block;width:16px;height:16px}
   .brand {width:clamp(83px,23vw,104px)}
-  .bar {font-size:14px;font-weight:600}
-  #brunch::before,#brunch::after {width:73vw;height:480px;opacity:.68;background-position:left 13%;background-size:cover}
-  #brunch::after {background-position:left 29%}
-  .intro {padding:clamp(19px,5vw,32px) 0 26px}
-  .intro::before,.intro::after {width:31vw;top:-2vw}
-  .augurio {font-size:clamp(24px,7vw,36px);margin-bottom:clamp(26px,7vw,42px);gap:.4em}
+  #brunch::before,#brunch::after {
+    width:64%;height:clamp(340px,96vw,480px);opacity:.5;
+    background-position:left 19%;background-size:cover;
+    mask-image:radial-gradient(ellipse 96% 87% at 0% 12%,#000 0%,#0009 52%,transparent 100%)
+  }
+  #brunch::after {background-position:left 47%}
+  .intro {--space:clamp(18px,5vw,28px);padding:clamp(15px,4.4vw,26px) 0 var(--space)}
+  .intro::before,.intro::after {width:30vw;top:-2vw}
+  .augurio {font-size:clamp(23px,6.8vw,36px);margin-bottom:clamp(8px,2.4vw,16px);gap:.4em}
   .augurio::before,.augurio::after {width:.38em}
-  h1 {font-size:clamp(40px,12.1vw,76px)}
-  .place {font-size:clamp(9px,2.38vw,11px);gap:1em;letter-spacing:.145em;margin-top:16px}
-  .place::before {width:2.4em}
-  .switch {width:min(89%,396px);font-size:15px;--pad:3px}
+  h1 {font-size:clamp(36px,12.75vw,76px);letter-spacing:-.032em;word-spacing:.04em}
+  .place {
+    font-size:clamp(8.5px,2.35vw,11px);gap:.95em;letter-spacing:.14em;
+    line-height:16px;margin-top:clamp(12px,3.8vw,22px)
+  }
+  .place::before {width:2em}
+  .intro canvas {top:auto;bottom:calc(var(--space) - 12px);height:40px}
+  .switch {width:min(89%,396px);font-size:clamp(14px,3.9vw,16px);--pad:3px;background:var(--paper)}
   .switch a {min-height:44px}
-  .choice {margin-top:27px}
-  .plates {row-gap:26px}
-  .plates li {width:50%;font-size:clamp(23px,5.9vw,31px);padding-inline:1.75%}
+  .choice {margin-top:clamp(16px,4.5vw,26px)}
+  .plates {row-gap:clamp(20px,5.8vw,30px)}
+  .plates li {width:50%;font-size:clamp(22px,6.3vw,31px);padding-inline:1.75%}
+  .plates .price {margin-top:.4em;font-size:clamp(14px,3.65vw,16px)}
+  .hint {gap:.4em;font-size:clamp(13px,3.35vw,15px);font-weight:500;letter-spacing:.01em;border:0;padding:0}
+  .hint::after {
+    width:1.28em;height:1.28em;box-sizing:border-box;border:1px solid #326694aa;border-radius:50%;
+    background-size:55% 1.25px,1.25px 55%
+  }
   .plates small {font-size:clamp(14px,3.55vw,16px)}
   .plates li:nth-child(n)::before {display:block}
   .plates li:nth-child(odd)::before {display:none}
-  .dish {width:min(86%,184px);margin-bottom:6px}
-  #piatti::before,#piatti::after {width:66%;bottom:-10%;opacity:.45;background-size:cover}
+  .dish {width:min(85%,184px);margin-bottom:5px}
+  #piatti::before,#piatti::after {width:52%;bottom:-10%;opacity:.32;background-size:cover}
   #da-bere {padding-top:0}
   #da-bere canvas {top:0;bottom:auto;height:clamp(158px,47vw,240px)}
   h2 {font-size:clamp(54px,12vw,76px)}
@@ -366,10 +411,12 @@ footer .brand {width:104px}
 }
 @media (max-width:370px) {
   .bar {gap:10px}
-  .wrap {width:91%}
-  .place {font-size:8.5px;letter-spacing:.11em}
+  .place {font-size:8.5px;letter-spacing:.09em;gap:.7em}
   .plates li,.list h3 {font-size:21px}
   .list li {font-size:13px}
+}
+@media (max-width:345px) {
+  .place::before {width:1.4em}
 }
 @media (max-width:660px) {
   .drinks {grid-template-columns:1fr;width:min(84%,386px);gap:30px}
@@ -402,7 +449,7 @@ footer .brand {width:104px}
   @media (max-width:600px) {
     #ingresso::before,#ingresso::after {width:100%;height:55%}
   }
-  #ingresso canvas {position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+  #ingresso canvas {position:absolute;inset:0;width:100%;height:100%}
   .rami {position:absolute;inset:0;pointer-events:none}
   .rami::before,.rami::after {width:min(48vw,48svh,510px)}
   .rami::before {top:2%;transform:translateX(-5%) rotate(15deg);transform-origin:left center}
@@ -443,7 +490,7 @@ footer .brand {width:104px}
   .plates li:hover .dish {transform:none}
 }
 @media print {
-  .bar,footer,.switch,canvas,.text-link,.hint,#varianti {display:none}
+  .bar,footer,.switch,canvas,#neve,.text-link,.hint,#varianti {display:none}
   .choice[hidden],.choice[role] h2,.fillings[hidden] {display:block!important}
   .choice {break-inside:avoid}
   .dish {print-color-adjust:exact;-webkit-print-color-adjust:exact}
