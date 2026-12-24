@@ -87,7 +87,7 @@
     pen.globalCompositeOperation='source-over';
     for(let i=0;i<490;i++) {
       const a=random()*tau, r=270+(random()-.5)*122;
-      pen.fillStyle='#336fa0';
+      pen.fillStyle=i%3 ? '#336fa0' : '#bd832d';
       pen.globalAlpha=.04+random()*.22;
       pen.beginPath();
       pen.arc(Math.cos(a)*r,Math.sin(a)*r,.4+random()**3*3,0,tau);
@@ -110,6 +110,7 @@
     const root=document.documentElement;
     const layer=document.getElementById('ingresso');
     const logo=layer.querySelector('.firma');
+    const sprigs=layer.querySelector('.rami');
     const paper=layer.querySelector('#carta');
     const stage=layer.querySelector('canvas');
     await Promise.all([logo.decode(),paper.decode(),sheet.decode()]);
@@ -129,13 +130,14 @@
     const dy=to.y+to.height/2-from.y-from.height/2;
     const ratio=to.width/from.width;
     const start=performance.now();
-    try {sessionStorage.setItem('sciabaka:brunch:aperta','1');} catch {}
+    try {sessionStorage.setItem('sciabaka:brunch:natale:aperta','1');} catch {}
     function draw(now) {
       if(!root.classList.contains('apertura'))return;
       const t=(now-start)/1000;
       if(t>=1.89 || layer.clientWidth!==w || layer.clientHeight!==h)return finish();
       const bloom=ease(t/.48), open=ease((t-.68)/1.02);
       const lift=ease((t-.535)/.675);
+      sprigs.style.opacity=1-ease((t-.47)/.36);
       const r=radius*(.86+.14*bloom+.12*t)+open*Math.hypot(w,h)*.47;
       const a=-1.85+1.48*t+.49*open;
       ctx.clearRect(-w/2,-h/2,w,h);
@@ -166,6 +168,7 @@
 
     function paint({canvas,ctx}) {
       const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
       const scale = Math.min(2,window.devicePixelRatio || 1);
       const phone = w <= 760;
       if (canvas.width !== Math.round(w*scale) || canvas.height !== Math.round(h*scale)) {
@@ -180,17 +183,21 @@
         const x = w*(originX + radiusX*Math.cos(a));
         const y = h*(originY + radiusY*Math.sin(a));
         const heading = Math.atan2(-w*radiusX*Math.sin(a)*speed,-h*radiusY*Math.cos(a)*speed);
-        drawFish(ctx,id,x,y,heading,size*length,time);
+        // Nei cambi di direzione la coda resta nella fascia libera fra augurio e titolo.
+        const center = phone && canvas.dataset.school === 'opening' ? size*length*.46 : 0;
+        drawFish(ctx,id,x+center*Math.sin(heading),y-center*Math.cos(heading),heading,size*length,time);
       }
       if (canvas.dataset.school === 'opening') {
         if (phone) {
-          swim(0,.19,24/h,.085,7/h,.23,.5,.92);
-          swim(1,.861,24/h,.069,8/h,-.22,1.8,.72);
+          const y = Math.min(93,Math.max(58,w*.161))/h;
+          const side = w>560 ? .277 : .217;
+          swim(0,side,y,.06,3/h,.23,.5,.78);
+          swim(1,1-side,y,.058,3/h,-.22,1.8,.66);
         } else {
-          const inset = w < 970 ? .052 : 0;
-          swim(0,.125-inset,.31,.061,.17,.15,.68,1.08);
-          swim(3,.217-inset,.708,.05,.106,-.19,1.4,.59);
-          swim(5,.869+inset,.57,.055,.24,-.19,1.27,.85);
+          const compact = w < 970;
+          swim(0,compact ? .067 : .092,.77,compact ? .033 : .053,.105,.15,.68,1);
+          swim(3,compact ? .157 : .198,.65,.019,.09,-.19,1.4,.59);
+          swim(5,compact ? .89 : .854,.76,.048,.095,-.19,1.27,.88);
         }
       } else {
         swim(2,.12,.43,.045,.112,.23,1,.73);

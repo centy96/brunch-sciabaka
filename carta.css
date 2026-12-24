@@ -84,7 +84,26 @@ nav .icon,footer .icon,.text-link .icon {width:18px;height:18px}
 
 /* Titolo e scelta del menù */
 main {text-align:center}
-.intro {padding:clamp(44px,4.2vw,82px) 0 clamp(32px,2.7vw,54px)}
+.intro {padding:clamp(24px,2.35vw,46px) 0 clamp(32px,2.7vw,54px)}
+/* I due lati dell'acquerello restano sui bordi, anche con lo schermo in verticale. */
+.intro::before,.intro::after,.rami::before,.rami::after {
+  content:"";position:absolute;pointer-events:none;aspect-ratio:3/2;
+  background:url("assets/rami.webp") left center / 200% 100% no-repeat
+}
+.intro::before,.intro::after {z-index:-1;top:max(-3.2vw,-62px);width:min(30vw,580px)}
+.intro::before,.rami::before {left:0}
+.intro::after,.rami::after {right:0;background-position:right center}
+.augurio {
+  display:flex;align-items:center;justify-content:center;gap:.56em;margin-bottom:.3em;
+  font:italic 500 clamp(31px,3vw,54px)/1.12 var(--serif);
+  letter-spacing:-.025em;color:#9e2d38
+}
+.augurio::before,.augurio::after {
+  content:"";display:block;width:.46em;aspect-ratio:1;
+  background:repeating-conic-gradient(from 0deg,#ad7427 0deg,#d7a348 22.5deg,#ffe19c 22.5deg,#daa449 45deg);
+  clip-path:polygon(50% 0,58% 31%,85% 15%,69% 42%,100% 50%,69% 58%,85% 85%,58% 69%,50% 100%,42% 69%,15% 85%,31% 58%,0 50%,31% 42%,15% 15%,42% 31%)
+}
+#neve {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 h1,h2,h3,.plates {font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.043em}
 h1 {font-size:clamp(72px,7.7vw,152px)}
 h2 {font-size:clamp(62px,6.25vw,114px)}
@@ -315,7 +334,10 @@ footer .brand {width:104px}
   .bar {font-size:14px;font-weight:600}
   #brunch::before,#brunch::after {width:73vw;height:480px;opacity:.68;background-position:left 13%;background-size:cover}
   #brunch::after {background-position:left 29%}
-  .intro {padding:48px 0 28px}
+  .intro {padding:clamp(19px,5vw,32px) 0 26px}
+  .intro::before,.intro::after {width:31vw;top:-2vw}
+  .augurio {font-size:clamp(24px,7vw,36px);margin-bottom:clamp(26px,7vw,42px);gap:.4em}
+  .augurio::before,.augurio::after {width:.38em}
   h1 {font-size:clamp(40px,12.1vw,76px)}
   .place {font-size:clamp(9px,2.38vw,11px);gap:1em;letter-spacing:.145em;margin-top:16px}
   .place::before {width:2.4em}
@@ -381,18 +403,26 @@ footer .brand {width:104px}
     #ingresso::before,#ingresso::after {width:100%;height:55%}
   }
   #ingresso canvas {position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+  .rami {position:absolute;inset:0;pointer-events:none}
+  .rami::before,.rami::after {width:min(48vw,48svh,510px)}
+  .rami::before {top:2%;transform:translateX(-5%) rotate(15deg);transform-origin:left center}
+  .rami::after {bottom:2%;transform:translateX(5%) rotate(15deg);transform-origin:right center}
   .firma {width:clamp(128px,min(43vw,31svh),260px);position:relative}
-  .apertura .bar .brand,.apertura:not(.affiora) .paper {opacity:0}
+  .apertura .bar .brand,.apertura:not(.affiora) .paper > :is(header,main,footer) {opacity:0}
   .apertura:not(.affiora) .paper * {animation-play-state:paused}
   .affiora #ingresso {pointer-events:none}
   .affiora #ingresso::before,.affiora #ingresso::after {opacity:0;transition:opacity .68s ease-out}
-  .affiora .paper {transition:opacity .58s cubic-bezier(.2,.62,.23,1)}
+  .affiora .paper > :is(header,main,footer) {transition:opacity .58s cubic-bezier(.2,.62,.23,1)}
 }
 @media (prefers-reduced-motion:no-preference) {
   #varianti[open] {animation:paint .4s var(--ease)}
   #varianti[open]::backdrop {animation:tint .25s ease}
   @keyframes tint {from {opacity:0}}
-  h1,.place,.switch {animation:rise .75s var(--ease) backwards}
+  .augurio,h1,.place,.switch {animation:rise .75s var(--ease) backwards}
+  .intro::before,.intro::after {animation:rami .9s var(--ease) backwards}
+  .apertura:not(.affiora) .intro::before,.apertura:not(.affiora) .intro::after {animation-play-state:paused}
+  @keyframes rami {from {opacity:0;transform:translateY(-9px)}}
+  h1 {animation-delay:.045s}
   .place {animation-delay:.06s}
   .switch {animation-delay:.11s}
   .plates li,.drink-art,.drinks .list {animation:paint .6s var(--ease) backwards}
@@ -407,6 +437,7 @@ footer .brand {width:104px}
   @keyframes paint {from {opacity:0;transform:translateY(12px) scale(.96)}}
 }
 @media (prefers-reduced-motion:reduce) {
+  #neve {display:none}
   :root {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important;animation:none!important}
   .plates li:hover .dish {transform:none}
