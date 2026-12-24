@@ -1,11 +1,11 @@
-/* Senza JavaScript i due menù restano leggibili uno sotto l'altro. */
+/* Senza JavaScript i menù restano leggibili uno sotto l'altro. */
 (() => {
   const selector = document.querySelector('.switch');
   const tabs = [...selector.querySelectorAll('a')];
   const panels = tabs.map(tab => document.querySelector(tab.hash));
 
   function select(index, updateLink = false) {
-    selector.dataset.current = panels[index].id;
+    selector.style.setProperty('--active', index);
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
@@ -17,6 +17,7 @@
   }
 
   selector.setAttribute('role','tablist');
+  selector.style.setProperty('--count', tabs.length);
   tabs.forEach((tab, i) => {
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', panels[i].id);
@@ -40,12 +41,12 @@
       tabs[next].focus({preventScroll:true});
     });
   });
-  const fromLink = () => {
-    const index = tabs.findIndex(tab => tab.hash === location.hash);
+  const linkedTab = () => tabs.findIndex(tab => tab.hash === location.hash);
+  select(Math.max(0, linkedTab()));
+  window.addEventListener('hashchange', () => {
+    const index = linkedTab();
     if (index >= 0) select(index);
-  };
-  select(location.hash === '#salato' ? 1 : 0);
-  window.addEventListener('hashchange', fromLink);
+  });
 
   // In assenza di dialog, i collegamenti portano agli elenchi nella pagina.
   const dialog = document.getElementById('varianti');

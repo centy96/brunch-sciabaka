@@ -15,12 +15,12 @@
   <link rel="preload" href="assets/arancini.webp" as="image">
   <link rel="preload" href="assets/cornetti.webp" as="image">
   <link rel="preload" href="assets/creme.webp" as="image">
-  <link rel="stylesheet" href="carta.css?v=2">
-  <script defer src="menu.js"></script>
+  <link rel="stylesheet" href="carta.css?v=3">
+  <script defer src="menu.js?v=3"></script>
   <script defer src="pesci.js"></script>
 </head>
 <body id="inizio">
-  <a class="skip" href="#piatti">Vai ai piatti</a>
+  <a class="skip" href="#piatti">Vai al menù</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M1 12H23m-7-7 7 7-7 7"/></symbol>
     <symbol id="insta" viewBox="0 0 24 24"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></symbol>
@@ -32,9 +32,8 @@
         <img src="assets/sciabaka.webp" alt="Sciabaka" width="862" height="361">
       </a>
       <nav aria-label="Navigazione principale">
-        <a class="wide" href="https://sciabaka.com/home/">Il ristorante</a>
+        <a href="https://sciabaka.com/home/">Il ristorante</a>
         <a class="wide" href="#brunch" aria-current="location">Il brunch</a>
-        <a href="#da-bere">Da bere<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
       <a class="social wide" aria-label="Sciabaka su Instagram" href="https://www.instagram.com/sciabaka/" target="_blank" rel="noopener">
         <svg class="icon" aria-hidden="true"><use href="#insta"/></svg>
@@ -52,6 +51,7 @@
           <div class="switch" aria-label="Scegli il menù" role="group">
             <a id="tab-dolce" href="#dolce">Dolce</a>
             <a id="tab-salato" href="#salato">Salato</a>
+            <a id="tab-da-bere" href="#da-bere">Da bere</a>
           </div>
           <section class="choice" id="dolce" aria-labelledby="tab-dolce">
             <h2>Dolce</h2>
@@ -142,40 +142,39 @@
               </ul>
             </section>
           </section>
+          <section id="da-bere" class="choice" aria-labelledby="tab-da-bere">
+            <canvas data-school="drinks" aria-hidden="true"></canvas>
+            <h2>Da <em>bere.</em></h2>
+            <div class="drinks">
+              <div class="drink-art dish" aria-hidden="true"></div>
+              <div class="list">
+                <h3>Caffetteria</h3>
+                <ul>
+                  <li>Caffè espresso <span class="price">1,50 €</span></li>
+                  <li>Caffè macchiato <span class="price">1,50 €</span></li>
+                  <li>Caffè americano <span class="price">2,00 €</span></li>
+                  <li>Caffè decaffeinato <span class="price">1,50 €</span></li>
+                  <li>Cappuccino <span class="price">2,00 €</span></li>
+                  <li>Latte macchiato <span class="price">2,50 €</span></li>
+                  <li>Tè e tisane <span class="price">3,00 €</span></li>
+                </ul>
+              </div>
+              <div class="list">
+                <h3>Bevande fresche</h3>
+                <ul>
+                  <li>Spremuta d’arancia <span class="price">4,00 €</span></li>
+                  <li>Succo di frutta <span class="price">3,00 €</span></li>
+                  <li>Latte di mandorla <span class="price">3,00 €</span></li>
+                  <li>Caffè freddo <span class="price">2,00 €</span></li>
+                  <li>Caffè leccese <span class="price">2,50 €</span></li>
+                  <li>Acqua 0,5 l <span class="price">1,00 €</span></li>
+                  <li>Acqua 1 l <span class="price">2,00 €</span></li>
+                </ul>
+              </div>
+            </div>
+            <a class="text-link" href="https://sciabaka.com/menu/colazione?locale=it">La carta completa della colazione<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </section>
         </div>
-      </section>
-
-      <section id="da-bere" aria-labelledby="titolo-bere">
-        <canvas data-school="drinks" aria-hidden="true"></canvas>
-        <h2 id="titolo-bere">Da <em>bere.</em></h2>
-        <div class="drinks">
-          <div class="drink-art dish" aria-hidden="true"></div>
-          <div class="list">
-            <h3>Caffetteria</h3>
-            <ul>
-              <li>Caffè espresso <span class="price">1,50 €</span></li>
-              <li>Caffè macchiato <span class="price">1,50 €</span></li>
-              <li>Caffè americano <span class="price">2,00 €</span></li>
-              <li>Caffè decaffeinato <span class="price">1,50 €</span></li>
-              <li>Cappuccino <span class="price">2,00 €</span></li>
-              <li>Latte macchiato <span class="price">2,50 €</span></li>
-              <li>Tè e tisane <span class="price">3,00 €</span></li>
-            </ul>
-          </div>
-          <div class="list">
-            <h3>Bevande fresche</h3>
-            <ul>
-              <li>Spremuta d’arancia <span class="price">4,00 €</span></li>
-              <li>Succo di frutta <span class="price">3,00 €</span></li>
-              <li>Latte di mandorla <span class="price">3,00 €</span></li>
-              <li>Caffè freddo <span class="price">2,00 €</span></li>
-              <li>Caffè leccese <span class="price">2,50 €</span></li>
-              <li>Acqua 0,5 l <span class="price">1,00 €</span></li>
-              <li>Acqua 1 l <span class="price">2,00 €</span></li>
-            </ul>
-          </div>
-        </div>
-        <a class="text-link" href="https://sciabaka.com/menu/colazione?locale=it">La carta completa della colazione<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
     </main>
     <footer class="wrap">

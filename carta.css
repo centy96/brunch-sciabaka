@@ -33,7 +33,6 @@ img {display:block;width:100%;height:auto}
 ::selection {background:#bbd7e9;color:#0c2442}
 .symbols {position:absolute;width:0;height:0}
 .icon {flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.down {transform:rotate(90deg)}
 .diagonal {transform:rotate(-45deg)}
 .up {transform:rotate(-90deg)}
 .skip {position:fixed;left:1rem;top:1rem;z-index:5;transform:translateY(-200%);padding:12px 18px;background:var(--ink);color:var(--paper)}
@@ -46,8 +45,8 @@ img {display:block;width:100%;height:auto}
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:url("assets/grana.png");opacity:.021;mix-blend-mode:multiply
 }
-#brunch,#da-bere,.intro {position:relative}
-#brunch::before,#brunch::after,#da-bere::before,#da-bere::after {
+#brunch,#piatti,#da-bere,.intro {position:relative}
+#brunch::before,#brunch::after,#piatti::before,#piatti::after {
   content:"";position:absolute;z-index:-1;pointer-events:none;
   width:clamp(570px,56vw,1200px);height:clamp(630px,56vw,1130px);
   top:calc(-1 * var(--bar));left:0;
@@ -55,7 +54,7 @@ img {display:block;width:100%;height:auto}
   mask-image:radial-gradient(ellipse 96% 86% at 0% 6%,#000 0%,#000b 43%,transparent 100%);
   opacity:.88
 }
-#brunch::after,#da-bere::after {left:auto;right:0;transform:scaleX(-1);background-position:left 19%;opacity:.78}
+#brunch::after,#piatti::after {left:auto;right:0;transform:scaleX(-1);background-position:left 19%;opacity:.78}
 canvas[data-school] {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;filter:brightness(1.055)}
 .paper {--bar:clamp(90px,7.5vw,120px)}
 
@@ -98,24 +97,25 @@ em {color:var(--blue);letter-spacing:-.036em}
 }
 .place::before {content:"";height:1px;width:3em;background:var(--blue)}
 .place span:first-child {order:-1}
-#piatti {scroll-margin-top:24px}
+#piatti {scroll-margin-top:24px;padding-bottom:clamp(54px,6vw,108px)}
 .switch {
   --pad:4px;
   display:flex;isolation:isolate;position:relative;
-  margin:auto;width:clamp(294px,23vw,398px);
+  margin:auto;width:clamp(408px,32vw,550px);
   border:1px solid #264d7890;background:#fdfaf2af;
   padding:var(--pad);border-radius:60px;font-size:clamp(16px,1.16vw,20px);font-weight:600
 }
 .switch a {
   display:grid;place-items:center;flex:1;min-height:clamp(46px,3.3vw,58px);
-  border-radius:inherit;transition:color .23s,background-color .23s
+  white-space:nowrap;border-radius:inherit;transition:color .23s,background-color .23s
 }
 .switch a[aria-selected="true"] {color:var(--paper)}
 .switch[role="tablist"]::before {
-  content:"";position:absolute;z-index:-1;inset:var(--pad) 50% var(--pad) var(--pad);
+  content:"";position:absolute;z-index:-1;inset:var(--pad) auto var(--pad) var(--pad);
+  width:calc((100% - 2 * var(--pad)) / var(--count));
+  transform:translateX(calc(var(--active) * 100%));
   border-radius:inherit;background:var(--ink);transition:transform .48s cubic-bezier(.65,0,.2,1)
 }
-.switch[data-current="salato"]::before {transform:translateX(100%)}
 .switch a:not([aria-selected="true"]):hover {background:#34689410}
 .choice {max-width:1320px;width:82%;margin:clamp(32px,2.8vw,60px) auto 0}
 .choice[role="tabpanel"] {scroll-margin-top:100vh}
@@ -269,21 +269,19 @@ em {color:var(--blue);letter-spacing:-.036em}
   .variant-list li::before {width:54px}
 }
 
+/* Acquerello in fondo a ciascuna carta. */
+#piatti::before,#piatti::after {
+  top:auto;bottom:-15%;height:min(110%,800px);width:52%;background-position:left 45%;
+  mask-image:radial-gradient(ellipse 88% 55% at 0% 55%,#000,#0007 55%,transparent 100%);opacity:.52
+}
+#piatti::before {transform:scaleY(-1)}
+#piatti::after {background-position:left 29%}
+
 /* Il banco del bar */
-#da-bere {margin:clamp(64px,6vw,112px) auto 0;padding:clamp(54px,5vw,95px) 0 clamp(60px,5.5vw,120px)}
-#da-bere::before,#da-bere::after {
-  top:-20%;height:138%;width:52%;background-position:left 45%;
-  mask-image:radial-gradient(ellipse 88% 55% at 0% 52%,#000,#0007 55%,transparent 100%);opacity:.67
-}
-#da-bere::before {transform:scaleY(-1)}
-#da-bere::after {background-position:left 29%}
-#da-bere canvas {height:clamp(160px,14vw,270px)}
-#titolo-bere::before {
-  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-  height:1px;background:var(--thread);width:min(82%,1320px)
-}
+#da-bere {width:100%;max-width:none;padding-top:clamp(8px,1vw,22px)}
+#da-bere canvas {top:auto;bottom:-24px;height:90px}
 .drinks {
-  width:min(80%,1250px);margin:clamp(40px,3.6vw,72px) auto;
+  width:min(80%,1250px);margin:0 auto clamp(36px,3.4vw,68px);
   display:grid;grid-template-columns:1fr 1.24fr 1fr;gap:5%;align-items:center
 }
 .drink-art {width:100%;--x:100%;--y:100%;grid-column:2;grid-row:1;mix-blend-mode:multiply;margin:0}
@@ -320,7 +318,7 @@ footer .brand {width:104px}
   h1 {font-size:clamp(40px,12.1vw,76px)}
   .place {font-size:clamp(9px,2.38vw,11px);gap:1em;letter-spacing:.145em;margin-top:16px}
   .place::before {width:2.4em}
-  .switch {width:clamp(250px,65%,295px);font-size:15px;--pad:3px}
+  .switch {width:min(89%,396px);font-size:15px;--pad:3px}
   .switch a {min-height:44px}
   .choice {margin-top:27px}
   .plates {row-gap:26px}
@@ -329,12 +327,11 @@ footer .brand {width:104px}
   .plates li:nth-child(n)::before {display:block}
   .plates li:nth-child(odd)::before {display:none}
   .dish {width:min(86%,184px);margin-bottom:6px}
-  #da-bere {margin-top:48px;padding:40px 0 42px}
-  #da-bere::before,#da-bere::after {width:66%;height:100%;top:0;opacity:.54;background-size:cover}
-  #da-bere canvas {height:140px}
-  #titolo-bere::before {width:89%}
+  #piatti::before,#piatti::after {width:66%;bottom:-10%;opacity:.45;background-size:cover}
+  #da-bere {padding-top:0}
+  #da-bere canvas {top:0;bottom:auto;height:clamp(158px,47vw,240px)}
   h2 {font-size:clamp(54px,12vw,76px)}
-  .drinks {grid-template-columns:1fr 1fr;gap:20px 2%;margin:12px auto 26px}
+  .drinks {grid-template-columns:1fr 1fr;gap:20px 2%;margin:0 auto 26px}
   .drink-art {grid-column:1/-1;width:clamp(158px,47vw,240px);margin:0 auto}
   .list h3 {font-size:clamp(23px,5.9vw,32px)}
   .list h3::after {margin:14px auto;width:32px}
@@ -369,7 +366,8 @@ footer .brand {width:104px}
   h1,.place,.switch {animation:rise .75s var(--ease) backwards}
   .place {animation-delay:.06s}
   .switch {animation-delay:.11s}
-  .plates li {animation:paint .6s var(--ease) backwards}
+  .plates li,.drink-art,.drinks .list {animation:paint .6s var(--ease) backwards}
+  .drinks .list {animation-delay:.06s}
   .plates li:nth-child(2) {animation-delay:.04s}
   .plates li:nth-child(3) {animation-delay:.08s}
   .plates li:nth-child(4) {animation-delay:.12s}
