@@ -328,10 +328,8 @@ em {color:var(--blue);letter-spacing:-.036em}
 /* Il banco del bar */
 #da-bere {width:100%;max-width:none;padding-top:clamp(8px,1vw,22px)}
 #da-bere canvas {top:auto;bottom:-24px;height:90px}
-.drinks {
-  width:min(80%,1250px);margin:0 auto clamp(36px,3.4vw,68px);
-  display:grid;grid-template-columns:1fr 1.24fr 1fr;gap:5%;align-items:center
-}
+.drinks,.cocktails {width:min(80%,1250px);margin:0 auto clamp(36px,3.4vw,68px)}
+.drinks {display:grid;grid-template-columns:1fr 1.24fr 1fr;gap:5%;align-items:center}
 .drink-art {width:100%;--x:100%;--y:100%;grid-column:2;grid-row:1;margin:0}
 .list {align-self:start}
 .list h3 {font-size:clamp(30px,2.56vw,47px);font-weight:500;letter-spacing:-.025em}
@@ -342,15 +340,46 @@ em {color:var(--blue);letter-spacing:-.036em}
 }
 .list .price {font-size:.94em}
 .list li+li {margin-top:.7em}
+/* Lo Spritz apre la lista su telefono e ne occupa il centro su schermi larghi. */
+.cocktails {
+  padding-bottom:clamp(30px,3.4vw,64px);border-bottom:1px solid var(--thread)
+}
+.cocktails h3 {display:flex;align-items:center;justify-content:center;gap:.55em;margin-bottom:12px}
+.cocktails h3::before,.cocktails h3::after {
+  content:"";width:1.45em;height:1px;margin:0;background:var(--thread)
+}
+.cocktails ul {
+  display:grid;grid-template-columns:1fr 24% 1fr;grid-template-rows:repeat(6,auto);
+  grid-auto-flow:column;gap:12px 3%;align-items:center
+}
+.cocktails li+li {margin:0}
+.cocktails .spritz {
+  grid-column:2;grid-row:1/-1;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:6px;color:var(--ink)
+}
+.spritz img {width:clamp(94px,8.5vw,142px)}
+.spritz-name {display:block;font:500 clamp(40px,3.3vw,60px)/1 var(--serif);letter-spacing:-.04em}
+.spritz .price {display:block;text-align:center;font-size:clamp(19px,1.5vw,25px);margin:.3em 0}
+.spritz p {
+  max-width:15ch;margin:auto;text-wrap:balance;color:#9e2d38;
+  font:italic 500 clamp(22px,1.65vw,31px)/1.07 var(--serif);letter-spacing:-.015em
+}
 .text-link {display:inline-flex;font-size:clamp(15px,1.05vw,18px);font-weight:500}
 .text-link::after {bottom:2px}
 footer {height:auto;min-height:calc(var(--bar) * 1.35);border-top:1px solid var(--thread)}
 footer .brand {width:104px}
 .map {padding-right:5px}
 
+@media (max-width:1090px) {
+  .cocktails ul {grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(6,auto);column-gap:7%}
+  .cocktails .spritz {grid-column:1/-1;grid-row:1;flex-direction:row;gap:3vw;margin-bottom:12px}
+  .spritz img {width:clamp(89px,28vw,125px)}
+  .spritz-name {font-size:clamp(40px,11.5vw,54px)}
+}
 @media (max-width:970px) {
   #neve {--fascia:min(6.5vw,36px)}
-  .wrap,.choice:not(#da-bere),.drinks {max-width:calc(100% - 2 * var(--safe-side) - 24px)}
+  .wrap,.choice:not(#da-bere),.drinks,.cocktails {max-width:calc(100% - 2 * var(--safe-side) - 24px)}
+  .cocktails {width:92%}
   .choice {width:92%}
   .drinks {width:92%;gap:2%;grid-template-columns:1fr 1fr 1fr}
   .plates li {font-size:clamp(24px,3vw,29px)}
@@ -399,10 +428,10 @@ footer .brand {width:104px}
   #da-bere {padding-top:0}
   #da-bere canvas {top:0;bottom:auto;height:clamp(158px,47vw,240px)}
   h2 {font-size:clamp(54px,12vw,76px)}
-  .drinks {grid-template-columns:1fr 1fr;gap:20px 2%;margin:0 auto 26px}
+  .drinks {position:relative;grid-template-columns:1fr 1fr;gap:20px 2%;margin:0 auto 26px}
   .drink-art {grid-column:1/-1;width:clamp(158px,47vw,240px);margin:0 auto}
   .list h3 {font-size:clamp(23px,5.9vw,32px)}
-  .list h3::after {margin:14px auto;width:32px}
+  .drinks .list h3::after {margin:14px auto;width:32px}
   .list li {font-size:clamp(14px,3.55vw,16px)}
   .text-link,.map,.back {font-size:14px}
   footer {grid-template-columns:1fr auto;padding:24px 0 max(20px,env(safe-area-inset-bottom));gap:10px}
@@ -419,15 +448,19 @@ footer .brand {width:104px}
   .place::before {width:1.4em}
 }
 @media (max-width:660px) {
-  .drinks {grid-template-columns:1fr;width:min(84%,386px);gap:30px}
+  .drinks,.cocktails {width:min(84%,386px)}
+  .cocktails {margin-bottom:20px}
+  .cocktails ul {grid-template-columns:1fr;grid-template-rows:auto;grid-auto-flow:row;row-gap:11px}
+  .cocktails .spritz {margin-bottom:8px}
+  .drinks {grid-template-columns:1fr;gap:30px}
   .drink-art {margin-bottom:-10px}
   .list h3 {font-size:30px}
   .list li {font-size:16px;gap:9px}
-  .list li::before {
+  .list li:not(.spritz)::before {
     content:"";order:1;align-self:center;flex:1;
     background:var(--thread);opacity:.65;height:1px
   }
-  .list .price {order:2}
+  .list li:not(.spritz) .price {order:2}
 }
 /* La stessa apertura del form. La firma si sovrappone al logo della barra. */
 #ingresso {display:none}
@@ -472,7 +505,7 @@ footer .brand {width:104px}
   h1 {animation-delay:.045s}
   .place {animation-delay:.06s}
   .switch {animation-delay:.11s}
-  .plates li,.drink-art,.drinks .list {animation:paint .6s var(--ease) backwards}
+  .plates li,.drink-art,.drinks .list,.cocktails {animation:paint .6s var(--ease) backwards}
   .drinks .list {animation-delay:.06s}
   .plates li:nth-child(2) {animation-delay:.04s}
   .plates li:nth-child(3) {animation-delay:.08s}
