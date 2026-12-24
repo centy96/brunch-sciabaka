@@ -42,7 +42,16 @@
     });
   });
   const linkedTab = () => tabs.findIndex(tab => tab.hash === location.hash);
-  select(Math.max(0, linkedTab()));
+  const initial = linkedTab();
+  select(Math.max(0, initial));
+  // Il focus automatico del link non deve incorniciare tutto il menù all'apertura.
+  if (initial >= 0) {
+    const panel = panels[initial];
+    panel.classList.add('direct-link');
+    const showFocus = () => panel.classList.remove('direct-link');
+    panel.addEventListener('blur', showFocus, {once:true});
+    document.addEventListener('keydown', showFocus, {once:true, capture:true});
+  }
   window.addEventListener('hashchange', () => {
     const index = linkedTab();
     if (index >= 0) select(index);

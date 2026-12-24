@@ -7,7 +7,39 @@
   <title>Il brunch sul molo · Menù Sciabaka, Roccella Ionica</title>
   <meta name="description" content="Il brunch di Sciabaka al Porto delle Grazie di Roccella Ionica. Sfoglia le proposte dolci e salate, la caffetteria e le bevande fresche.">
   <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/acquerello.webp" as="image">
+  <script>
+    // Come nel form, la prima visita è animata. Il menù resta accessibile anche se il disegno tarda.
+    (() => {
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      if (!motion.matches || document.hidden || !['', '#dolce', '#salato', '#da-bere'].includes(location.hash)) return;
+      try { if (sessionStorage.getItem('sciabaka:brunch:aperta')) return; } catch {}
+      const root = document.documentElement;
+      const events = ['pointerdown','keydown','wheel','touchstart','focusin','visibilitychange'];
+      const finish = event => {
+        // Il browser mette a fuoco la scheda indicata nel link anche senza un gesto.
+        if (event?.type === 'focusin' && event.target.matches('.choice:target')) return;
+        root.classList.remove('apertura','affiora');
+        document.getElementById('ingresso')?.remove();
+        for (const type of events) document.removeEventListener(type, finish, true);
+        window.removeEventListener('pagehide', finish);
+        motion.removeEventListener('change', finish);
+        clearTimeout(safety);
+        delete window.fineApertura;
+      };
+      const safety = setTimeout(finish, 3400);
+      for (const type of events) document.addEventListener(type, finish, {capture:true, passive:true});
+      window.addEventListener('pagehide', finish);
+      motion.addEventListener('change', finish);
+      window.fineApertura = finish;
+      root.classList.add('apertura');
+    })();
+  </script>
+  <link rel="preload" href="assets/sciabaka.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/acquerello.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/banco.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="carta.css?v=4">
+  <script defer src="menu.js?v=4"></script>
+  <script defer src="pesci.js?v=4"></script>
   <link rel="preload" href="assets/dolce.webp" as="image">
   <link rel="preload" href="assets/insalate.webp" as="image">
   <link rel="preload" href="assets/salato.webp" as="image">
@@ -15,9 +47,6 @@
   <link rel="preload" href="assets/arancini.webp" as="image">
   <link rel="preload" href="assets/cornetti.webp" as="image">
   <link rel="preload" href="assets/creme.webp" as="image">
-  <link rel="stylesheet" href="carta.css?v=3">
-  <script defer src="menu.js?v=3"></script>
-  <script defer src="pesci.js"></script>
 </head>
 <body id="inizio">
   <a class="skip" href="#piatti">Vai al menù</a>
@@ -26,6 +55,11 @@
     <symbol id="insta" viewBox="0 0 24 24"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></symbol>
   </svg>
   <img id="shoal" src="assets/banco.webp" alt="" hidden>
+  <div id="ingresso" aria-hidden="true">
+    <canvas></canvas>
+    <img class="firma" src="assets/sciabaka.webp" alt="" width="862" height="361">
+    <img hidden id="carta" src="assets/acquerello.webp" alt="">
+  </div>
   <div class="paper">
     <header class="bar wrap">
       <a class="brand" href="https://sciabaka.com/home/" aria-label="Sciabaka, sito del ristorante">
